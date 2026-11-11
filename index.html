@@ -1,0 +1,723 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nộp Kế Hoạch Bài Dạy Tổ KHTN-TIN-CÔNG NGHỆ - TH & THCS Đa Phước</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #059669;
+      --purple: #7c3aed;
+      --red: #dc2626;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --field: #f8fafc;
+      --card: #ffffff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      margin: 0; padding: 32px 16px 48px; min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(167, 139, 250, 0.35) 0, transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.35) 0, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(52, 211, 153, 0.25) 0, transparent 45%),
+        #eef2ff;
+      background-attachment: fixed;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+
+    .container { width: 100%; max-width: 760px; }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: relative;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #7c3aed 100%);
+      border-radius: 20px;
+      padding: 32px 24px 28px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.55);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .header::before, .header::after {
+      content: ""; position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .header::before { width: 240px; height: 240px; top: -110px; right: -70px; }
+    .header::after { width: 180px; height: 180px; bottom: -100px; left: -50px; }
+
+    .logo-box { position: relative; z-index: 1; margin-bottom: 14px; }
+    .logo-box img {
+      width: 96px; height: 96px; object-fit: cover; border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.9);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      background: #fff;
+    }
+    h2 {
+      position: relative; z-index: 1;
+      margin: 0 0 6px 0; font-size: 26px; font-weight: 800; letter-spacing: 0.3px;
+    }
+    .subtitle {
+      position: relative; z-index: 1;
+      display: inline-block;
+      font-size: 13px; font-weight: 500;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 14px; border-radius: 999px;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px 24px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 10px 30px -12px rgba(15,23,42,0.15);
+      border: 1px solid rgba(226,232,240,0.8);
+    }
+
+    .section-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 15px; font-weight: 700; color: var(--text);
+      margin: 0 0 18px 0; padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .section-title .num {
+      flex: 0 0 auto;
+      width: 30px; height: 30px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; color: #fff;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      box-shadow: 0 4px 10px -2px rgba(37,99,235,0.45);
+    }
+    .section-title .num.green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 10px -2px rgba(5,150,105,0.45); }
+    .section-title .num.purple { background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 4px 10px -2px rgba(124,58,237,0.45); }
+    .section-title .num.orange { background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 4px 10px -2px rgba(245,158,11,0.45); }
+
+    /* ===== FORM ===== */
+    .form-row { display: flex; gap: 14px; margin-bottom: 14px; }
+    .form-group { flex: 1; min-width: 0; }
+    label {
+      font-weight: 600; display: block; margin-bottom: 7px;
+      color: #334155; font-size: 13.5px;
+    }
+    input[type="text"], input[type="number"], select, input[type="file"] {
+      width: 100%; padding: 11px 13px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 14px; font-family: inherit; color: var(--text);
+      background-color: var(--field);
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    select {
+      appearance: none; -webkit-appearance: none;
+      padding-right: 36px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+    }
+    input[type="text"]:hover, input[type="number"]:hover, select:hover, input[type="file"]:hover { border-color: #cbd5e1; }
+    input:focus, select:focus {
+      border-color: var(--primary); outline: none; background-color: #fff;
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+    }
+    input::placeholder { color: #94a3b8; }
+
+    input[type="file"] {
+      padding: 8px; cursor: pointer;
+      border-style: dashed; border-color: #93c5fd;
+      background-color: var(--primary-soft);
+      color: var(--muted); font-size: 13px;
+    }
+    input[type="file"]::file-selector-button {
+      font-family: inherit; font-weight: 600; font-size: 13px;
+      border: none; border-radius: 7px;
+      padding: 8px 14px; margin-right: 10px; cursor: pointer;
+      color: #fff; background: var(--primary);
+      transition: background .2s;
+    }
+    input[type="file"]::file-selector-button:hover { background: var(--primary-dark); }
+
+    #periodsRow {
+      background: var(--primary-soft) !important;
+      border: 1px dashed #93c5fd !important;
+      padding: 14px !important; border-radius: 12px !important;
+    }
+
+    /* ===== BUTTONS ===== */
+    .primary-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white;
+      border: none; padding: 14px 20px; cursor: pointer; border-radius: 12px;
+      width: 100%; font-size: 15.5px; font-weight: 700; font-family: inherit;
+      margin-top: 8px; letter-spacing: 0.2px;
+      box-shadow: 0 10px 20px -8px rgba(37,99,235,0.6);
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .primary-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 24px -8px rgba(37,99,235,0.65); filter: brightness(1.05); }
+    .primary-btn:active:not(:disabled) { transform: translateY(0); }
+    .primary-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
+
+    .history-btn { background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 10px 20px -8px rgba(5,150,105,0.6); margin-top: 0; }
+    .history-btn:hover:not(:disabled) { box-shadow: 0 14px 24px -8px rgba(5,150,105,0.65); }
+    .view-all-btn { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 10px 20px -8px rgba(124,58,237,0.6); margin-top: 0; }
+    .view-all-btn:hover:not(:disabled) { box-shadow: 0 14px 24px -8px rgba(124,58,237,0.65); }
+
+    .danger-btn {
+      background: #fef2f2; color: var(--red);
+      border: 1px solid #fecaca;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      font-size: 12.5px; font-weight: 600; font-family: inherit;
+      width: auto; margin: 0; transition: all .2s;
+    }
+    .danger-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* ===== STATUS ===== */
+    #status { margin-top: 16px; text-align: center; font-weight: 600; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+    #status:empty { display: none; }
+    #status.success, #status.error { padding: 14px 16px; }
+    .success { color: #065f46; background-color: #ecfdf5; border: 1px solid #a7f3d0; }
+    .success a { color: var(--primary); font-weight: 600; }
+    .error { color: #b91c1c; background-color: #fef2f2; border: 1px solid #fecaca; }
+    .warning {
+      margin-top: 10px; padding: 10px 12px; text-align: left;
+      background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 8px;
+      color: #92400e; font-size: 13px; font-weight: 500;
+    }
+
+    #historyStatus { margin-top: 12px; font-weight: 500; }
+    #historyStatus:empty { display: none; }
+
+    /* ===== TABLE ===== */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      font-size: 13.5px; margin-top: 16px;
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th {
+      background: #f1f5f9; color: #475569;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) td { background: #fafbfc; }
+    tbody tr:hover td { background: var(--primary-soft); }
+    td i { color: var(--muted); font-size: 12.5px; }
+    td a { font-weight: 600; word-break: break-word; }
+    td a:hover { text-decoration: underline !important; }
+
+    #membersViewContainer {
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      body { padding: 16px 12px 32px; }
+      .header { padding: 26px 18px 22px; border-radius: 16px; }
+      h2 { font-size: 22px; }
+      .card { padding: 20px 16px 18px; border-radius: 16px; }
+      .form-row { flex-direction: column; gap: 14px; }
+      #fileBlock, #folderBlock { flex: 1 !important; }
+      th, td { padding: 9px 8px; }
+    }
+  </style></head><body>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo-box">
+        <img src="https://sf-static.upanhlaylink.com/img/image_20260827ed7524bdba101364d52f81877095edff.jpg" alt="Logo">
+      </div>
+      <h2>Nộp Kế Hoạch Bài Dạy</h2>
+      <div class="subtitle">Tổ KHTN - TIN - CÔNG NGHỆ | Trường TH & THCS Đa Phước</div>
+    </div>
+
+    <!-- KHU VỰC 1: ĐỊNH DANH GIÁO VIÊN -->
+    <div class="card">
+      <div class="section-title"><span class="num">1</span>Thông tin giáo viên</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Họ và tên:</label>
+          <select id="teacherName" required>
+            <option value="">-- Chọn giáo viên --</option>
+            <option value="Võ văn Mộng">Võ văn Mộng</option>
+            <option value="Nguyến Thị Huỳnh Như">Nguyến Thị Huỳnh Như</option>
+            <option value="Lê Thị Thuý An">Lê Thị Thuý An</option>
+            <option value="Trần Văn Tú">Trần Văn Tú</option>
+            <option value="Trần Huy Quốc Phong">Trần Huy Quốc Phong</option>
+            <option value="Nguyễn Thị Lon">Nguyễn Thị Lon</option>
+            <option value="Tống Thị Trà Giang">Tống Thị Trà Giang</option>
+            <option value="Dương văn Khắng">Dương văn Khắng</option>
+            <option value="Đỗ Thị Kim Thoa">Đỗ Thị Kim Thoa</option>
+            <option value="Phạm Thị Kim Thoa">Phạm Thị Kim Thoa</option>
+            <option value="Huỳnh Thị Ngọc Mai">Huỳnh Thị Ngọc Mai</option>
+            <option value="Nguyễn Thị Diệp">Nguyễn Thị Diệp</option>
+            <option value="Tống Phước Khải">Tống Phước Khải</option>
+            <option value="Trần Thị Tuyết Loan">Trần Thị Tuyết Loan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Năm học:</label>
+          <select id="academicYear">
+            <option value="2026-2027">2026-2027</option>
+            <option value="2027-2028">2027-2028</option>
+            <option value="2028-2029">2028-2029</option>
+            <option value="2029-2030">2029-2030</option>
+            <option value="2030-2031">2030-2031</option>
+            <option value="2031-2032">2031-2032</option>
+            <option value="2032-2033">2032-2033</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- KHU VỰC 2: CHI TIẾT GIÁO ÁN -->
+    <div class="card">
+      <div class="section-title"><span class="num">2</span>Chi tiết giáo án nộp</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Khối lớp:</label>
+          <select id="grade" onchange="handleGradeChange()">
+            <option value="">-- Chọn khối --</option>
+            <option value="Khối 3-4-5">Khối 3-4-5</option>
+            <option value="Khối 6">Khối 6</option>
+            <option value="Khối 7">Khối 7</option>
+            <option value="Khối 8">Khối 8</option>
+            <option value="Khối 9">Khối 9</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Môn dạy:</label>
+          <select id="subject">
+            <option value="">-- Chọn môn --</option>
+            <option value="Toán học">Toán học</option>
+            <option value="Vật lí">Vật lí</option>
+            <option value="Hóa học">Hóa học</option>
+            <option value="Sinh học">Sinh học</option>
+            <option value="Tin học">Tin học</option>
+            <option value="Công nghệ">Công nghệ</option>
+            <option value="Khoa học Tự nhiên">Khoa học Tự nhiên</option>
+            <option value="Tin học-Công nghệ">Tin học-Công nghệ</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Học kì:</label>
+          <select id="term">
+            <option value="Học kì I">Học kì I</option>
+            <option value="Học kì II">Học kì II</option>
+            <option value="Cả năm">Cả năm</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ĐÃ THÊM: Hàng để chọn nộp theo tuần hoặc học kì -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Kế hoạch nộp theo:</label>
+          <select id="planScope" onchange="toggleScope()">
+            <option value="Tuần">Từng Tuần</option>
+            <option value="Học kì">Cả Học kì</option>
+            <option value="Cả năm">Cả năm</option>
+          </select>
+        </div>
+        <div class="form-group" id="weekGroup">
+          <label>Ghi rõ Tuần dạy:</label>
+          <!-- Chuyển thành type="text" để nhập tự do -->
+          <input type="text" id="week" placeholder="VD: 1, 2, 3 hoặc 1-4">
+        </div>
+      </div>
+
+      <div class="form-row" id="periodsRow" style="display: none;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label style="color: #1d4ed8;">Quy định 1 tuần môn này mấy tiết?</label>
+          <input type="number" id="standardPeriods" min="1" max="10" placeholder="VD: 4">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label style="color: #1d4ed8;">File này đang soạn cho mấy tiết?</label>
+          <input type="number" id="numPeriods" min="1" max="10" placeholder="VD: 2">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="flex: 1;">
+          <label>Chế độ tải lên:</label>
+          <select id="uploadMode" onchange="toggleUploadMode()">
+            <option value="file">1 File (Word, PDF, PPT...)</option>
+            <option value="zip">2 File nén (.ZIP, .RAR)</option>
+            <option value="folder">3 Thư Mục</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="fileBlock" style="flex: 2;">
+          <label id="fileLabel">Chọn file giáo án (Word, PDF...):</label>
+          <input type="file" id="fileInput" accept=".doc,.docx,.pdf,.ppt,.pptx" multiple>
+        </div>
+
+        <div class="form-group" id="folderBlock" style="flex: 2; display: none;">
+          <label>Chọn thư mục giáo án:</label>
+          <input type="file" id="folderInput" webkitdirectory directory multiple>
+        </div>
+      </div>
+
+      <button id="uploadBtn" class="primary-btn" onclick="processUpload()">Tải Lên Hệ Thống</button>
+      <div id="status"></div>
+    </div>
+
+    <!-- KHU VỰC 3: QUẢN LÝ LỊCH SỬ -->
+    <div class="card">
+      <div class="section-title"><span class="num green">3</span>Tra cứu & quản lý file đã nộp</div>
+      <button class="primary-btn history-btn" id="loadHistoryBtn" onclick="fetchHistory()">Tra cứu file đã nộp & Quản lý xóa</button>
+      <div id="historyStatus" style="text-align:center; font-size:14px; margin-top:10px;"></div>
+      <div class="table-wrap">
+        <table id="historyTable" style="display:none;">
+          <thead>
+            <tr><th>Học Kì / Tuần</th><th>Môn - Khối</th><th>Tên file</th><th>Xóa</th></tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- KHU VỰC 4: XEM GIÁO ÁN CỦA CÁC THÀNH VIÊN -->
+    <div class="card">
+      <div class="section-title"><span class="num purple">4</span>Xem giáo án của các thành viên</div>
+      <button class="primary-btn view-all-btn" id="viewMembersBtn" onclick="toggleMembersView()">Xem giáo án của các thành viên</button>
+
+      <div id="membersViewContainer" style="display: none; margin-top: 15px; overflow: hidden;">
+        <iframe src="https://drive.google.com/embeddedfolderview?id=1vnJRsx6P_c2bP3Iey18cs7fcbGSgpQIh#list?widget=true&headers=false" width="100%" height="450" style="border: none; display: block;"></iframe>
+      </div>
+      <div id="membersNote" style="display: none; text-align: center; font-size: 13px; color: #64748b; margin-top: 10px; font-style: italic;">
+        * Chế độ xem: Thành viên chỉ có thể xem. Chỉ admin hoặc người được phân quyền mới có thể sửa/xóa dữ liệu.
+      </div>
+    </div>
+
+    <div class="footer">© Tổ KHTN - TIN - CÔNG NGHỆ · Trường TH & THCS Đa Phước</div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvHRVm6rPZNNedGlpSEYP-_TisPd9tukbooR54PwATw5CsadyrVvCQCnXQnh1xNfMiTQ/exec';
+    let justDeleted = false;
+
+    // Hàm ẩn/hiện mục chọn tuần
+    function toggleScope() {
+      const scope = document.getElementById('planScope').value;
+      if (scope === 'Tuần') {
+        document.getElementById('weekGroup').style.display = 'block';
+      } else {
+        document.getElementById('weekGroup').style.display = 'none';
+        document.getElementById('week').value = '';
+      }
+    }
+
+    function handleGradeChange() {
+      document.getElementById('subject').value = "";
+      document.getElementById('fileInput').value = "";
+      document.getElementById('folderInput').value = "";
+      document.getElementById('week').value = "";
+      document.getElementById('planScope').value = "Tuần"; // Mặc định về Từng Tuần khi chọn lại khối
+
+      document.getElementById('status').innerHTML = "";
+      document.getElementById('status').className = "";
+
+      toggleScope();
+      toggleUploadMode();
+    }
+
+    function toggleMembersView() {
+      const viewContainer = document.getElementById('membersViewContainer');
+      const note = document.getElementById('membersNote');
+      const btn = document.getElementById('viewMembersBtn');
+
+      if (viewContainer.style.display === 'none') {
+        viewContainer.style.display = 'block';
+        note.style.display = 'block';
+        btn.innerHTML = 'Ẩn danh sách giáo án';
+      } else {
+        viewContainer.style.display = 'none';
+        note.style.display = 'none';
+        btn.innerHTML = 'Xem giáo án của các thành viên';
+      }
+    }
+
+    function toggleUploadMode() {
+      const mode = document.getElementById('uploadMode').value;
+      const fileLabel = document.getElementById('fileLabel');
+      const fileInput = document.getElementById('fileInput');
+
+      // Luôn ẩn mục Số tiết theo yêu cầu trước đó
+      document.getElementById('periodsRow').style.display = 'none';
+      toggleScope(); // Cập nhật lại Tuần theo Phạm vi đã chọn
+
+      if (mode === 'file') {
+        document.getElementById('fileBlock').style.display = 'block';
+        document.getElementById('folderBlock').style.display = 'none';
+        document.getElementById('folderInput').value = '';
+
+        fileLabel.innerHTML = 'Chọn file giáo án (Word, PDF...):';
+        fileInput.accept = '.doc,.docx,.pdf,.ppt,.pptx';
+      } else if (mode === 'zip') {
+        document.getElementById('fileBlock').style.display = 'block';
+        document.getElementById('folderBlock').style.display = 'none';
+        document.getElementById('folderInput').value = '';
+
+        fileLabel.innerHTML = 'Chọn file nén (.ZIP, .RAR...):';
+        fileInput.accept = '.zip,.rar,.7z';
+      } else {
+        document.getElementById('fileBlock').style.display = 'none';
+        document.getElementById('folderBlock').style.display = 'block';
+        document.getElementById('fileInput').value = '';
+      }
+    }
+
+    async function processUpload() {
+      const teacherName = document.getElementById('teacherName').value.trim();
+      const academicYear = document.getElementById('academicYear').value;
+      const grade = document.getElementById('grade').value;
+      const term = document.getElementById('term').value;
+      const subject = document.getElementById('subject').value;
+      const week = document.getElementById('week').value.trim();
+      const planScope = document.getElementById('planScope').value;
+
+      const uploadMode = document.getElementById('uploadMode').value;
+      const fileInputElement = (uploadMode === 'file' || uploadMode === 'zip') ? document.getElementById('fileInput') : document.getElementById('folderInput');
+
+      const statusDiv = document.getElementById('status');
+      const uploadBtn = document.getElementById('uploadBtn');
+
+      let isInvalid = false;
+      if (!teacherName || !grade || !subject || fileInputElement.files.length === 0) {
+        isInvalid = true;
+      }
+
+      // Nếu nộp theo tuần thì bắt buộc phải ghi tuần
+      if (planScope === 'Tuần' && !week) {
+        isInvalid = true;
+      }
+
+      if (isInvalid) {
+        statusDiv.className = 'error';
+        statusDiv.innerHTML = 'Vui lòng điền đủ thông tin, chi tiết giáo án (ghi rõ tuần nếu nộp theo Tuần) và chọn file/thư mục!'; return;
+      }
+
+      uploadBtn.disabled = true;
+      statusDiv.innerHTML = '';
+      statusDiv.className = '';
+
+      let successCount = 0;
+      let lastSuccessData = null;
+      let uploadErrors = [];
+
+      const readFile = (file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result.split(',')[1]);
+        reader.onerror = (e) => reject("Lỗi đọc file");
+        reader.readAsDataURL(file);
+      });
+
+      for (let i = 0; i < fileInputElement.files.length; i++) {
+        const file = fileInputElement.files[i];
+
+        if (file.size > 50 * 1024 * 1024) {
+          uploadErrors.push(`File ${file.name} vượt quá 50MB`);
+          continue;
+        }
+
+        uploadBtn.innerHTML = `Đang xử lý & Tải lên (${i + 1}/${fileInputElement.files.length})...`;
+
+        try {
+          const base64Data = await readFile(file);
+
+          // Logic xác định tuần để tạo thư mục
+          let finalWeek = '';
+          if (planScope === 'Tuần') {
+            finalWeek = week;
+          } else if (planScope === 'Học kì') {
+            finalWeek = term; // i.e. Học kì I, Học kì II
+          } else {
+            finalWeek = 'Cả năm';
+          }
+
+          const payload = {
+            action: 'upload',
+            base64Data: base64Data,
+            filename: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            teacherName: teacherName,
+            academicYear: academicYear,
+            grade: grade,
+            term: term,
+            week: finalWeek,
+            subject: subject,
+            standardPeriods: '-',
+            numPeriods: '-'
+          };
+
+          const response = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) throw new Error("Máy chủ từ chối kết nối");
+
+          const responseText = await response.text();
+          let data;
+          try {
+              data = JSON.parse(responseText);
+          } catch(e) {
+              throw new Error("Phản hồi không hợp lệ từ Apps Script");
+          }
+
+          if (data.status === "success") {
+            successCount++;
+            lastSuccessData = data;
+          } else {
+            uploadErrors.push(`Lỗi file ${file.name}: ${data.message}`);
+          }
+        } catch (error) {
+          console.error("Lỗi với file: " + file.name, error);
+          uploadErrors.push(`Lỗi kết nối file ${file.name}`);
+        }
+      }
+
+      uploadBtn.disabled = false;
+      uploadBtn.innerHTML = 'Tải Lên Hệ Thống';
+
+      if (successCount > 0 && lastSuccessData) {
+        let msg = `✅ <b>Tải lên và ghi sổ thành công ${successCount} tài liệu!</b><br><a href="${lastSuccessData.url}" target="_blank">📄 Nhấn vào đây để xem thư mục/tài liệu</a>`;
+        if (lastSuccessData.warning) { msg += '<div class="warning">' + lastSuccessData.warning + '</div>'; }
+        if (uploadErrors.length > 0) { msg += '<div class="warning">Lưu ý: Có ' + uploadErrors.length + ' file không thành công.</div>'; }
+
+        statusDiv.className = 'success';
+        statusDiv.innerHTML = msg;
+        fileInputElement.value = '';
+
+        document.getElementById('historyStatus').innerHTML = '';
+        document.getElementById('historyTable').style.display = 'none';
+      } else {
+        statusDiv.className = 'error';
+        statusDiv.innerHTML = 'Lỗi kết nối hoặc không có file nào được tải lên thành công. Vui lòng thử lại! ' + (uploadErrors.length > 0 ? '(' + uploadErrors[0] + ')' : '');
+      }
+    }
+
+    function fetchHistory() {
+      const teacherName = document.getElementById('teacherName').value.trim();
+      const academicYear = document.getElementById('academicYear').value;
+      const status = document.getElementById('historyStatus');
+      const table = document.getElementById('historyTable');
+      const tbody = document.getElementById('historyBody');
+      const btn = document.getElementById('loadHistoryBtn');
+
+      if (!teacherName) {
+        alert("Vui lòng chọn Họ và tên giáo viên ở mục 1 trước khi tra cứu!");
+        document.getElementById('teacherName').focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = "Đang tra cứu...";
+      status.innerHTML = "";
+      table.style.display = "none";
+      tbody.innerHTML = "";
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({action: 'history', teacherName: teacherName, academicYear: academicYear})
+      })
+      .then(res => res.json())
+      .then(data => {
+        btn.disabled = false;
+        btn.innerHTML = "Tra cứu file đã nộp & Quản lý xóa";
+
+        if (data.status === "error") {
+          status.innerHTML = "❌ Lỗi Máy Chủ: " + data.message;
+          return;
+        }
+
+        if(data.status === "success" && data.data && data.data.length > 0) {
+          justDeleted = false;
+          data.data.forEach(item => {
+            // Tự động bỏ chữ Tuần nếu dữ liệu là Học kì/Cả năm hoặc người dùng tự gõ chữ Tuần rồi
+            let weekDisplay = (String(item.week).includes("Học kì") || String(item.week).includes("Cả năm") || String(item.week).includes("Tuần") || String(item.week).includes("tuần")) ? item.week : "Tuần " + item.week;
+
+            tbody.innerHTML += `<tr>
+              <td>${weekDisplay}</td>
+              <td>${item.subject}<br><i>${item.grade}</i></td>
+              <td><a href="${item.fileUrl}" target="_blank" style="color:#3182ce;text-decoration:none;">${item.fileName}</a></td>
+              <td><button class="danger-btn" onclick="deleteRecord('${item.fileUrl}', '${item.fileName}')">Xóa</button></td>
+            </tr>`;
+          });
+          table.style.display = "table";
+        } else {
+          if (justDeleted) {
+             status.innerHTML = "✅ <b>Đã xóa file thành công! Thầy/Cô có thể nộp lại bản mới.</b>";
+             status.style.color = "#276749";
+             justDeleted = false;
+          } else {
+             status.innerHTML = "Thầy/Cô chưa nộp giáo án nào trong năm học này.";
+             status.style.color = "#c53030";
+          }
+        }
+      }).catch(err => {
+        btn.disabled = false;
+        btn.innerHTML = "Tra cứu file đã nộp & Quản lý xóa";
+        status.innerHTML = "Lỗi kết nối mạng: " + err.message;
+        status.style.color = "#c53030";
+      });
+    }
+
+    function deleteRecord(fileUrl, fileName) {
+      if(!confirm(`Xác nhận xóa giáo án: ${fileName}?`)) return;
+
+      const teacherName = document.getElementById('teacherName').value.trim();
+      const academicYear = document.getElementById('academicYear').value;
+      const status = document.getElementById('historyStatus');
+
+      status.innerHTML = "⏳ Đang xóa file và dữ liệu...";
+      status.style.color = "#2b6cb0";
+
+      document.getElementById('status').innerHTML = '';
+      document.getElementById('status').className = '';
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({action: 'delete', fileUrl: fileUrl, academicYear: academicYear})
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.status === "success") {
+          justDeleted = true;
+          fetchHistory();
+        } else {
+          status.innerHTML = "❌ Xóa thất bại: " + data.message;
+          status.style.color = "#c53030";
+        }
+      });
+    }
+
+    // Gọi hàm khởi tạo khi trang load xong
+    window.onload = function() {
+       toggleScope();
+       toggleUploadMode();
+    }
+  </script></body></html>

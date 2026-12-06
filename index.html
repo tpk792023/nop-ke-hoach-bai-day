@@ -223,6 +223,65 @@
       box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
     }
 
+    tbody tr.dup-row td { background: #fffbeb; }
+    .dup-badge {
+      display: inline-block; margin-top: 4px; padding: 2px 8px;
+      font-size: 11.5px; font-weight: 600; color: #b45309;
+      background: #fef3c7; border: 1px solid #fde68a; border-radius: 999px;
+    }
+    .dedup-btn { margin-top: 8px !important; padding: 8px 14px; }
+
+    /* ===== THƯ MỤC CỦA GIÁO VIÊN ===== */
+    .folder-btn { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 10px 20px -8px rgba(217,119,6,0.6); margin-top: 16px; }
+    .folder-btn:hover:not(:disabled) { box-shadow: 0 14px 24px -8px rgba(217,119,6,0.65); }
+    .folder-panel { margin-top: 14px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .folder-path { padding: 10px 14px; background: #fffbeb; border-bottom: 1px solid #fde68a; font-size: 13.5px; word-break: break-word; }
+    .folder-path a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .folder-status { font-size: 13.5px; text-align: center; }
+    .folder-status:not(:empty) { padding: 10px 12px; }
+    .folder-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--border); }
+    .folder-item:hover { background: var(--primary-soft); }
+    .folder-name { flex: 1; min-width: 0; color: var(--text); font-weight: 600; font-size: 13.5px; text-decoration: none; word-break: break-word; }
+    .folder-name:hover { color: var(--primary); }
+    .folder-date { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    @media (max-width: 600px) { .folder-date { display: none; } }
+
+    /* ===== MÃ PIN XÓA BÀI ===== */
+    .pin-note {
+      margin-top: 12px; padding: 9px 12px; border-radius: 10px;
+      background: #f0fdf4; border: 1px dashed #86efac;
+      color: #166534; font-size: 13px; text-align: center;
+    }
+    .pin-modal {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .pin-box {
+      width: 100%; max-width: 360px; background: #fff;
+      border-radius: 18px; padding: 24px 22px 20px; text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+    }
+    .pin-icon { font-size: 34px; margin-bottom: 6px; }
+    .pin-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .pin-desc { font-size: 14px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    #pinInput {
+      width: 100%; padding: 12px; font-size: 22px; letter-spacing: 8px; text-align: center;
+      border: 1.5px solid var(--border); border-radius: 10px; font-family: inherit;
+      background: var(--field);
+    }
+    #pinInput:focus { border-color: var(--primary); outline: none; background: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+    .pin-error { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 8px; }
+    .pin-actions { display: flex; gap: 10px; margin-top: 12px; }
+    .pin-actions button {
+      flex: 1; padding: 11px; border-radius: 10px; font-family: inherit;
+      font-size: 15px; font-weight: 700; cursor: pointer; border: none;
+    }
+    .pin-cancel { background: #f1f5f9; color: #475569; }
+    .pin-cancel:hover { background: #e2e8f0; }
+    .pin-ok { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+    .pin-ok:hover { filter: brightness(1.05); }
+
     .footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 8px; }
 
     /* ===== RESPONSIVE ===== */
@@ -255,7 +314,7 @@
           <select id="teacherName" required>
             <option value="">-- Chọn giáo viên --</option>
             <option value="Võ văn Mộng">Võ văn Mộng</option>
-            <option value="Nguyến Thị Huỳnh Như">Nguyến Thị Huỳnh Như</option>
+            <option value="Nguyễn Thị Huỳnh Như">Nguyễn Thị Huỳnh Như</option>
             <option value="Lê Thị Thuý An">Lê Thị Thuý An</option>
             <option value="Trần Văn Tú">Trần Văn Tú</option>
             <option value="Trần Huy Quốc Phong">Trần Huy Quốc Phong</option>
@@ -263,7 +322,7 @@
             <option value="Tống Thị Trà Giang">Tống Thị Trà Giang</option>
             <option value="Dương văn Khắng">Dương văn Khắng</option>
             <option value="Đỗ Thị Kim Thoa">Đỗ Thị Kim Thoa</option>
-            <option value="Phạm Thị Kim Thoa">Phạm Thị Kim Thoa</option>
+            <option value="Phạm Thị Kim Tho">Phạm Thị Kim Tho</option>
             <option value="Huỳnh Thị Ngọc Mai">Huỳnh Thị Ngọc Mai</option>
             <option value="Nguyễn Thị Diệp">Nguyễn Thị Diệp</option>
             <option value="Tống Phước Khải">Tống Phước Khải</option>
@@ -382,6 +441,7 @@
     <div class="card">
       <div class="section-title"><span class="num green">3</span>Tra cứu & quản lý file đã nộp</div>
       <button class="primary-btn history-btn" id="loadHistoryBtn" onclick="fetchHistory()">Tra cứu file đã nộp & Quản lý xóa</button>
+      <div class="pin-note">🔒 Mỗi thành viên chỉ được xóa bài của mình – khi bấm <b>Xóa</b> cần nhập mã PIN riêng.</div>
       <div id="historyStatus" style="text-align:center; font-size:14px; margin-top:10px;"></div>
       <div class="table-wrap">
         <table id="historyTable" style="display:none;">
@@ -390,6 +450,14 @@
           </thead>
           <tbody id="historyBody"></tbody>
         </table>
+      </div>
+
+      <!-- QUẢN LÝ THƯ MỤC CỦA GIÁO VIÊN -->
+      <button class="primary-btn folder-btn" id="folderBtn" onclick="openMyFolder()">📁 Vào thư mục của tôi (xóa file & thư mục)</button>
+      <div id="folderPanel" class="folder-panel" style="display:none;">
+        <div id="folderPath" class="folder-path"></div>
+        <div id="folderStatus" class="folder-status"></div>
+        <div id="folderList" class="folder-list"></div>
       </div>
     </div>
 
@@ -409,9 +477,193 @@
     <div class="footer">© Tổ KHTN - TIN - CÔNG NGHỆ · Trường TH & THCS Đa Phước</div>
   </div>
 
+  <!-- KHUNG NHẬP MÃ PIN KHI XÓA -->
+  <div id="pinModal" class="pin-modal" style="display:none;">
+    <div class="pin-box">
+      <div class="pin-icon">🔒</div>
+      <div class="pin-title">Xác nhận chủ bài</div>
+      <div class="pin-desc">Chỉ chủ bài mới được xóa.<br>Vui lòng nhập mã PIN của <b id="pinTeacher"></b>:</div>
+      <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="••••">
+      <div id="pinError" class="pin-error"></div>
+      <div class="pin-actions">
+        <button type="button" id="pinCancel" class="pin-cancel">Hủy</button>
+        <button type="button" id="pinOk" class="pin-ok">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvHRVm6rPZNNedGlpSEYP-_TisPd9tukbooR54PwATw5CsadyrVvCQCnXQnh1xNfMiTQ/exec';
     let justDeleted = false;
+    let lastDuplicateRecords = []; // Các bản trùng cũ tìm thấy ở lần tra cứu gần nhất
+    let pendingDedupMsg = '';      // Thông báo hiển thị sau khi xóa bản trùng
+
+    // ===== MÃ PIN XÓA BÀI =====
+    // Mỗi giáo viên chỉ xóa được bài của mình khi nhập đúng mã PIN riêng.
+    // Chỉ lưu mã đã mã hóa, mã thật nằm trong file danh sách PIN do quản trị giữ.
+    const PIN_HASHES = {
+      "võ văn mộng": "yss2n9tovn",
+      "nguyễn thị huỳnh như": "t3valx5w1b",
+      "lê thị thuý an": "1bpt53bhcaq",
+      "trần văn tú": "10n2g4c2jmg",
+      "trần huy quốc phong": "izc7g64a63",
+      "nguyễn thị lon": "6muuen5y4g",
+      "tống thị trà giang": "heec0ms9hg",
+      "dương văn khắng": "18wso1ljzj9",
+      "đỗ thị kim thoa": "21ndjvg4jv9",
+      "phạm thị kim tho": "jhawgnsen9",
+      "huỳnh thị ngọc mai": "h5639cdkov",
+      "nguyễn thị diệp": "12ht3ig9mfj",
+      "tống phước khải": "96h9mcvx5e",
+      "trần thị tuyết loan": "auo5ovw9gx"
+    };
+    const ADMIN_PIN_HASH = "1f0d5odzucz";
+    let verifiedTeacher = ''; // Giáo viên đã nhập đúng PIN trong phiên này
+    let verifiedPin = '';     // Mã PIN vừa nhập, gửi kèm khi quản lý thư mục để máy chủ kiểm tra lại
+
+    function pinHash(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0, ch; i < str.length; i++) {
+        ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+
+    function nameKey(name) {
+      return String(name).normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    // Hỏi mã PIN của giáo viên đang chọn ở mục 1 bằng khung nhập ngay trên trang; nhập đúng 1 lần thì không hỏi lại
+    function verifyOwner() {
+      const teacherName = document.getElementById('teacherName').value.trim();
+      if (!teacherName) {
+        alert("Vui lòng chọn Họ và tên giáo viên ở mục 1 trước!");
+        return Promise.resolve(false);
+      }
+      if (verifiedTeacher === teacherName) return Promise.resolve(true);
+
+      const modal = document.getElementById('pinModal');
+      const input = document.getElementById('pinInput');
+      const err = document.getElementById('pinError');
+      document.getElementById('pinTeacher').textContent = teacherName;
+      input.value = '';
+      err.textContent = '';
+      modal.style.display = 'flex';
+      setTimeout(() => input.focus(), 50);
+
+      return new Promise(resolve => {
+        const key = nameKey(teacherName);
+        const close = (result) => {
+          modal.style.display = 'none';
+          document.getElementById('pinOk').onclick = null;
+          document.getElementById('pinCancel').onclick = null;
+          input.onkeydown = null;
+          resolve(result);
+        };
+        const check = () => {
+          const p = input.value.trim();
+          if ((PIN_HASHES[key] && pinHash(key + '|' + p) === PIN_HASHES[key]) || pinHash('admin|' + p) === ADMIN_PIN_HASH) {
+            verifiedTeacher = teacherName;
+            verifiedPin = p;
+            close(true);
+          } else {
+            err.textContent = '❌ Mã PIN không đúng. Thầy/Cô chỉ được xóa bài của chính mình. Nếu quên mã, vui lòng liên hệ tổ trưởng.';
+            input.select();
+          }
+        };
+        document.getElementById('pinOk').onclick = check;
+        document.getElementById('pinCancel').onclick = () => close(false);
+        input.onkeydown = (e) => { if (e.key === 'Enter') check(); if (e.key === 'Escape') close(false); };
+      });
+    }
+
+    // ===== KIỂM TRA FILE TRÙNG =====
+    // Hai file được coi là trùng khi cùng Khối + Môn + Tuần/Học kì + Tên file (của cùng giáo viên, cùng năm học)
+    function normKey(...parts) {
+      // Chuẩn hóa: bỏ khoảng trắng thừa, không phân biệt hoa/thường, thống nhất dấu tiếng Việt
+      return parts.map(p => String(p == null ? '' : p).normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()).join('||');
+    }
+
+    function recordKey(r) {
+      return normKey(r.grade, r.subject, r.week, r.fileName);
+    }
+
+    // Trả về tập chỉ số các bản CŨ bị trùng (giữ lại bản mới nhất của mỗi nhóm).
+    // Nếu dữ liệu có thời gian nộp thì so theo thời gian, nếu không thì bản nằm sau là bản mới hơn.
+    function findOlderDuplicates(records) {
+      // Sổ theo dõi lưu thời gian dạng "dd/MM/yyyy HH:mm:ss"
+      const getTime = r => {
+        const s = String(r.timestamp || r.time || r.date || '');
+        const m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+        if (m) return new Date(+m[3], m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0)).getTime();
+        const t = Date.parse(s); return isNaN(t) ? null : t;
+      };
+      const newestIdx = {};
+      records.forEach((r, idx) => {
+        const key = recordKey(r);
+        const cur = newestIdx[key];
+        if (cur === undefined) { newestIdx[key] = idx; return; }
+        const tCur = getTime(records[cur]), tNew = getTime(r);
+        if (tCur === null || tNew === null || tNew >= tCur) newestIdx[key] = idx;
+      });
+      const older = new Set();
+      records.forEach((r, idx) => { if (newestIdx[recordKey(r)] !== idx) older.add(idx); });
+      return older;
+    }
+
+    async function getExistingRecords(teacherName, academicYear) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({action: 'history', teacherName: teacherName, academicYear: academicYear})
+        });
+        const data = await res.json();
+        if (data.status === 'success' && Array.isArray(data.data)) return data.data;
+      } catch (e) {
+        console.warn('Không kiểm tra được file trùng:', e);
+      }
+      return [];
+    }
+
+    async function deleteByUrl(fileUrl, academicYear) {
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({action: 'delete', fileUrl: fileUrl, academicYear: academicYear})
+        });
+        const data = await res.json();
+        return data.status === 'success';
+      } catch (e) {
+        console.error('Lỗi xóa bản trùng:', e);
+        return false;
+      }
+    }
+
+    async function removeDuplicates() {
+      if (lastDuplicateRecords.length === 0) return;
+      if (!(await verifyOwner())) return;
+      if (!confirm(`Xóa ${lastDuplicateRecords.length} bản nộp trùng cũ?\nBản mới nhất của mỗi file sẽ được giữ lại.`)) return;
+
+      const academicYear = document.getElementById('academicYear').value;
+      const status = document.getElementById('historyStatus');
+      status.innerHTML = "⏳ Đang xóa các bản trùng cũ...";
+      status.style.color = "#2b6cb0";
+
+      let ok = 0, fail = 0;
+      for (const r of lastDuplicateRecords) {
+        if (await deleteByUrl(r.fileUrl, academicYear)) ok++; else fail++;
+      }
+      pendingDedupMsg = `✅ <b>Đã xóa ${ok} bản trùng cũ, giữ lại bản mới nhất.</b>` + (fail > 0 ? ` (${fail} file xóa không thành công)` : '');
+      fetchHistory();
+    }
 
     // Hàm ẩn/hiện mục chọn tuần
     function toggleScope() {
@@ -521,6 +773,12 @@
       let successCount = 0;
       let lastSuccessData = null;
       let uploadErrors = [];
+      let replacedFiles = [];   // File trùng đã thay bằng bản mới
+      let replaceErrors = [];   // File trùng nhưng xóa bản cũ không được
+
+      // Lấy danh sách đã nộp TRƯỚC khi tải lên để biết bản nào là bản cũ
+      uploadBtn.innerHTML = 'Đang kiểm tra file trùng...';
+      const existingRecords = await getExistingRecords(teacherName, academicYear);
 
       const readFile = (file) => new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -587,6 +845,17 @@
           if (data.status === "success") {
             successCount++;
             lastSuccessData = data;
+
+            // Nộp thành công bản mới -> xóa các bản cũ trùng (giữ bản mới nhất)
+            const dupKey = normKey(grade, subject, finalWeek, file.name);
+            const oldDups = existingRecords.filter(r => recordKey(r) === dupKey);
+            for (const old of oldDups) {
+              if (await deleteByUrl(old.fileUrl, academicYear)) {
+                if (!replacedFiles.includes(file.name)) replacedFiles.push(file.name);
+              } else {
+                replaceErrors.push(file.name);
+              }
+            }
           } else {
             uploadErrors.push(`Lỗi file ${file.name}: ${data.message}`);
           }
@@ -602,6 +871,8 @@
       if (successCount > 0 && lastSuccessData) {
         let msg = `✅ <b>Tải lên và ghi sổ thành công ${successCount} tài liệu!</b><br><a href="${lastSuccessData.url}" target="_blank">📄 Nhấn vào đây để xem thư mục/tài liệu</a>`;
         if (lastSuccessData.warning) { msg += '<div class="warning">' + lastSuccessData.warning + '</div>'; }
+        if (replacedFiles.length > 0) { msg += '<div class="warning">⚠️ Phát hiện <b>' + replacedFiles.length + '</b> file đã nộp trùng trước đó: <i>' + replacedFiles.join(', ') + '</i>. Đã xóa bản cũ, giữ lại bản mới nhất.</div>'; }
+        if (replaceErrors.length > 0) { msg += '<div class="warning">⚠️ File trùng nhưng chưa xóa được bản cũ: <i>' + replaceErrors.join(', ') + '</i>. Vui lòng vào mục 3 để xóa thủ công.</div>'; }
         if (uploadErrors.length > 0) { msg += '<div class="warning">Lưu ý: Có ' + uploadErrors.length + ' file không thành công.</div>'; }
 
         statusDiv.className = 'success';
@@ -654,18 +925,31 @@
 
         if(data.status === "success" && data.data && data.data.length > 0) {
           justDeleted = false;
-          data.data.forEach(item => {
+          const olderDups = findOlderDuplicates(data.data);
+          lastDuplicateRecords = data.data.filter((_, idx) => olderDups.has(idx));
+
+          data.data.forEach((item, idx) => {
             // Tự động bỏ chữ Tuần nếu dữ liệu là Học kì/Cả năm hoặc người dùng tự gõ chữ Tuần rồi
             let weekDisplay = (String(item.week).includes("Học kì") || String(item.week).includes("Cả năm") || String(item.week).includes("Tuần") || String(item.week).includes("tuần")) ? item.week : "Tuần " + item.week;
+            const isOldDup = olderDups.has(idx);
 
-            tbody.innerHTML += `<tr>
+            tbody.innerHTML += `<tr${isOldDup ? ' class="dup-row"' : ''}>
               <td>${weekDisplay}</td>
               <td>${item.subject}<br><i>${item.grade}</i></td>
-              <td><a href="${item.fileUrl}" target="_blank" style="color:#3182ce;text-decoration:none;">${item.fileName}</a></td>
+              <td><a href="${item.fileUrl}" target="_blank" style="color:#3182ce;text-decoration:none;">${item.fileName}</a>${isOldDup ? '<br><span class="dup-badge">Trùng – bản cũ</span>' : ''}</td>
               <td><button class="danger-btn" onclick="deleteRecord('${item.fileUrl}', '${item.fileName}')">Xóa</button></td>
             </tr>`;
           });
           table.style.display = "table";
+
+          if (pendingDedupMsg) {
+            status.innerHTML = pendingDedupMsg;
+            status.style.color = "#276749";
+            pendingDedupMsg = '';
+          } else if (lastDuplicateRecords.length > 0) {
+            status.innerHTML = `⚠️ Phát hiện <b>${lastDuplicateRecords.length}</b> file nộp trùng (bản cũ được đánh dấu bên dưới).<br><button class="danger-btn dedup-btn" onclick="removeDuplicates()">Xóa bản trùng, giữ bản mới nhất</button>`;
+            status.style.color = "#b45309";
+          }
         } else {
           if (justDeleted) {
              status.innerHTML = "✅ <b>Đã xóa file thành công! Thầy/Cô có thể nộp lại bản mới.</b>";
@@ -684,7 +968,8 @@
       });
     }
 
-    function deleteRecord(fileUrl, fileName) {
+    async function deleteRecord(fileUrl, fileName) {
+      if (!(await verifyOwner())) return;
       if(!confirm(`Xác nhận xóa giáo án: ${fileName}?`)) return;
 
       const teacherName = document.getElementById('teacherName').value.trim();
@@ -714,6 +999,138 @@
         }
       });
     }
+
+    // ===== QUẢN LÝ THƯ MỤC CỦA GIÁO VIÊN =====
+    let folderStack = []; // Đường dẫn đang mở: [{id, name}]
+
+    async function callScript(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function setFolderStatus(html, color) {
+      const s = document.getElementById('folderStatus');
+      s.innerHTML = html;
+      s.style.color = color || '';
+    }
+
+    async function openMyFolder() {
+      if (!(await verifyOwner())) return;
+      folderStack = [];
+      document.getElementById('folderPanel').style.display = 'block';
+      loadFolder('');
+    }
+
+    async function loadFolder(folderId) {
+      const teacherName = document.getElementById('teacherName').value.trim();
+      const academicYear = document.getElementById('academicYear').value;
+      const list = document.getElementById('folderList');
+      list.innerHTML = '';
+      setFolderStatus('⏳ Đang mở thư mục...', '#2b6cb0');
+
+      try {
+        const data = await callScript({action: 'browse', teacherName: teacherName, academicYear: academicYear, pin: verifiedPin, folderId: folderId});
+        if (data.status !== 'success') {
+          setFolderStatus('❌ ' + (data.message || 'Không mở được thư mục.'), '#c53030');
+          if (String(data.message).includes('PIN')) verifiedTeacher = '';
+          if (String(data.message).includes('Unknown') || String(data.message).includes('hợp lệ')) setFolderStatus('❌ Máy chủ chưa hỗ trợ chức năng này. Vui lòng báo tổ trưởng cập nhật Apps Script.', '#c53030');
+          return;
+        }
+        if (!folderId) folderStack = [{ id: data.folder.id, name: data.folder.name }];
+        renderFolderPath();
+        renderFolderItems(data.items);
+        setFolderStatus(data.items.length ? '' : 'Thư mục trống.', '#64748b');
+      } catch (err) {
+        setFolderStatus('❌ Lỗi kết nối: ' + err.message, '#c53030');
+      }
+    }
+
+    function renderFolderPath() {
+      const path = document.getElementById('folderPath');
+      path.innerHTML = '';
+      folderStack.forEach((f, i) => {
+        if (i > 0) path.appendChild(document.createTextNode(' › '));
+        const a = document.createElement(i < folderStack.length - 1 ? 'a' : 'b');
+        a.textContent = (i === 0 ? '🏠 ' : '') + f.name;
+        if (i < folderStack.length - 1) {
+          a.href = 'javascript:void(0)';
+          a.onclick = () => { folderStack = folderStack.slice(0, i + 1); loadFolder(f.id); };
+        }
+        path.appendChild(a);
+      });
+    }
+
+    function renderFolderItems(items) {
+      const list = document.getElementById('folderList');
+      list.innerHTML = '';
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'folder-item';
+
+        const name = document.createElement('a');
+        name.className = 'folder-name';
+        name.textContent = (item.type === 'folder' ? '📁 ' : '📄 ') + item.name;
+        if (item.type === 'folder') {
+          name.href = 'javascript:void(0)';
+          name.onclick = () => { folderStack.push({ id: item.id, name: item.name }); loadFolder(item.id); };
+        } else {
+          name.href = item.url;
+          name.target = '_blank';
+        }
+
+        const date = document.createElement('span');
+        date.className = 'folder-date';
+        date.textContent = item.updated || '';
+
+        const del = document.createElement('button');
+        del.className = 'danger-btn';
+        del.textContent = 'Xóa';
+        del.onclick = () => deleteDriveItem(item);
+
+        row.appendChild(name);
+        row.appendChild(date);
+        row.appendChild(del);
+        list.appendChild(row);
+      });
+    }
+
+    async function deleteDriveItem(item) {
+      const isFolder = item.type === 'folder';
+      const msg = isFolder
+        ? `Xóa thư mục "${item.name}"?\nTẤT CẢ file bên trong cũng bị xóa (vào Thùng rác) và gỡ khỏi Sổ theo dõi.`
+        : `Xóa file "${item.name}"?\nFile sẽ vào Thùng rác và được gỡ khỏi Sổ theo dõi.`;
+      if (!confirm(msg)) return;
+
+      const teacherName = document.getElementById('teacherName').value.trim();
+      const academicYear = document.getElementById('academicYear').value;
+      setFolderStatus('⏳ Đang xóa...', '#2b6cb0');
+
+      try {
+        const data = await callScript({action: 'deleteItem', teacherName: teacherName, academicYear: academicYear, pin: verifiedPin, itemId: item.id});
+        if (data.status !== 'success') {
+          setFolderStatus('❌ Xóa thất bại: ' + (data.message || ''), '#c53030');
+          return;
+        }
+        const current = folderStack[folderStack.length - 1];
+        await loadFolder(folderStack.length > 1 ? current.id : '');
+        setFolderStatus(`✅ Đã xóa ${isFolder ? 'thư mục' : 'file'} "${item.name}"` + (data.removedRows ? ` và gỡ ${data.removedRows} dòng trong Sổ theo dõi.` : '.'), '#276749');
+        // Bảng tra cứu cũ không còn đúng nữa
+        document.getElementById('historyTable').style.display = 'none';
+      } catch (err) {
+        setFolderStatus('❌ Lỗi kết nối: ' + err.message, '#c53030');
+      }
+    }
+
+    // Đổi giáo viên hoặc năm học thì đóng thư mục đang mở
+    ['teacherName', 'academicYear'].forEach(id => document.getElementById(id).addEventListener('change', () => {
+      document.getElementById('folderPanel').style.display = 'none';
+      folderStack = [];
+    }));
 
     // Gọi hàm khởi tạo khi trang load xong
     window.onload = function() {
